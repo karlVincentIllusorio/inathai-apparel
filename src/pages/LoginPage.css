@@ -1,0 +1,74 @@
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* Brand panel: livery-style speed stripes (the one bold moment) */
+.login__brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 2rem 1.5rem;
+  min-height: 180px;
+  background:
+    linear-gradient(
+      105deg,
+      transparent 0 55%,
+      var(--yellow) 55% 68%,
+      transparent 68% 72%,
+      var(--pink) 72% 80%,
+      transparent 80%
+    ),
+    var(--surface);
+}
+.login__wordmark {
+  font: italic 800 clamp(3rem, 12vw, 6rem) var(--font-display);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+}
+.login__tagline {
+  max-width: 28ch;
+  color: var(--muted);
+}
+
+.login__panel {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.5rem;
+}
+.login__form {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.login__form h1 {
+  font-size: 2.4rem;
+}
+.login__sub {
+  color: var(--muted);
+  margin-top: -0.5rem;
+}
+.login__forgot {
+  align-self: flex-end;
+  font-size: 0.9rem;
+  margin-top: -0.4rem;
+}
+.login__switch {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 900px) {
+  .login {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .login__brand {
+    min-height: 100vh;
+    padding: 3rem;
+  }
+}

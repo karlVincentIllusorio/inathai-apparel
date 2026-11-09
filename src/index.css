@@ -1,0 +1,131 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #000;
+  --surface: #18181b;
+  --line: #2e2e34;
+  --text: #f4f4f0;
+  --muted: #9b9ba4;
+  --yellow: #f6ea00;
+  --pink: #e8338d;
+  --danger: #ff6b6b;
+  --ok: #5ee09a;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+a {
+  color: var(--yellow);
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--pink);
+}
+
+/* ---------- Shared form primitives ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.field input {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+}
+.field input::placeholder {
+  color: #666670;
+}
+.field input:focus {
+  outline: 2px solid var(--yellow);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+.field__hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.form-error {
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--danger);
+  background: rgba(255, 107, 107, 0.1);
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.btn {
+  padding: 0.85rem 2rem 0.85rem 1.5rem;
+  background: var(--yellow);
+  color: #000;
+  border: 0;
+  font: 800 1.15rem var(--font-display);
+  font-style: italic;
+  cursor: pointer;
+  /* slanted right edge, like a race number plate */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+.btn:hover {
+  background: var(--pink);
+  color: #fff;
+}
+.btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line);
+  clip-path: none;
+  border-radius: var(--radius);
+  padding: 0.85rem 1.5rem;
+}
+.btn--ghost:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+.btn--block {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
