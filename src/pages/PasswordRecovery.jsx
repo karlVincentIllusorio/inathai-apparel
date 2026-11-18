@@ -1,56 +1,73 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import './PasswordRecovery.css'
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import AuthLayout from "../components/AuthLayout";
+import "./PasswordRecovery.css";
 
 export default function PasswordRecovery() {
-  const [email, setEmail] = useState('')
-  const [error, setError] = useState('')
-  const [sent, setSent] = useState(false)
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
 
   const handleSubmit = (e) => {
-    e.preventDefault()
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      setError('Enter a valid email address.')
-      return
-    }
-    setError('')
-    // TODO: authApi.requestPasswordReset(email)
-    setSent(true)
-  }
+    e.preventDefault();
+    if (!/^\S+@\S+\.\S+$/.test(email))
+      return setError("Enter a valid email address.");
+    setError("");
+    // TODO: call the Spring Boot endpoint that emails the reset link
+    setSent(true);
+  };
 
   return (
-    <main className="recovery">
-      <div className="recovery__box">
-        {sent ? (
-          <div className="recovery__sent" role="status">
-            <h1>Check your inbox</h1>
-            <p>
-              If an account exists for <strong>{email}</strong>, we sent a link to reset your password.
-              It expires in 30 minutes.
-            </p>
-            <button className="btn btn--ghost" type="button" onClick={() => setSent(false)}>
-              Use a different email
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} noValidate>
+    <AuthLayout>
+      {sent ? (
+        <div className="auth__form" role="status">
+          <h1>Check your inbox</h1>
+          <p className="recovery__text">
+            If an account exists for <strong>{email}</strong>, we sent a link to
+            reset your password.
+          </p>
+          <button
+            className="btn btn--ghost"
+            type="button"
+            onClick={() => setSent(false)}
+          >
+            Use a different email
+          </button>
+          <Link to="/login">Back to log in</Link>
+        </div>
+      ) : (
+        <form className="auth__form" onSubmit={handleSubmit} noValidate>
+          <div>
             <h1>Reset your password</h1>
-            <p className="recovery__sub">Enter the email you registered with and we will send you a reset link.</p>
+            <p className="subhead recovery__sub">
+              We will send you a reset link
+            </p>
+          </div>
 
-            {error && <p className="form-error" role="alert">{error}</p>}
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
 
-            <div className="field">
-              <label htmlFor="email">Email</label>
-              <input id="email" type="email" autoComplete="email" placeholder="you@example.com"
-                value={email} onChange={(e) => setEmail(e.target.value)} />
-            </div>
+          <div className="field">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              placeholder="Enter your email address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
 
-            <button className="btn btn--block" type="submit">Send reset link</button>
-          </form>
-        )}
-
-        <Link className="recovery__back" to="/login">Back to log in</Link>
-      </div>
-    </main>
-  )
+          <button className="btn btn--block" type="submit">
+            Send reset link
+          </button>
+          <Link to="/login">Back to log in</Link>
+        </form>
+      )}
+    </AuthLayout>
+  );
 }

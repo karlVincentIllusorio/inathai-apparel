@@ -1,19 +1,18 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600&display=swap");
-
 :root {
-  --bg: #000;
-  --surface: #18181b;
-  --line: #2e2e34;
-  --text: #f4f4f0;
-  --muted: #9b9ba4;
-  --yellow: #f6ea00;
-  --pink: #e8338d;
-  --danger: #ff6b6b;
-  --ok: #5ee09a;
+  --yellow: #efe917;
+  --pink: #f12693;
+  --white: #fcfcfc;
+  --black: #000000;
+  --black-2: #18181b;
+  --line: rgba(252, 252, 252, 0.18);
+  --muted: rgba(252, 252, 252, 0.72);
 
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-head: "Racing Sans One", sans-serif;
+  --font-sub: "Michroma", sans-serif;
   --font-body: "Barlow", system-ui, sans-serif;
+
   --radius: 6px;
+  --nav-h: 64px;
 }
 
 *,
@@ -22,105 +21,253 @@
   box-sizing: border-box;
   margin: 0;
 }
+html {
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--black);
+  color: var(--white);
   font-family: var(--font-body);
+  font-size: 1rem;
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 800;
-  line-height: 1.05;
+img {
+  max-width: 100%;
+  display: block;
 }
-
 a {
   color: var(--yellow);
-  text-underline-offset: 3px;
 }
 a:hover {
   color: var(--pink);
 }
 
-/* ---------- Shared form primitives ---------- */
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+/* Headers: Racing Sans One. Sub-headers: Michroma */
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
 }
-.field label {
-  font-size: 0.9rem;
-  font-weight: 600;
+h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
 }
-.field input {
-  width: 100%;
-  padding: 0.75rem 0.85rem;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  font: inherit;
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
 }
-.field input::placeholder {
-  color: #666670;
+h3 {
+  font-size: 1.25rem;
 }
-.field input:focus {
-  outline: 2px solid var(--yellow);
-  outline-offset: 1px;
-  border-color: transparent;
-}
-.field__hint {
+h4,
+legend,
+.subhead {
+  font-family: var(--font-sub);
+  font-weight: 400;
   font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+.subhead {
   color: var(--muted);
 }
 
-.form-error {
-  padding: 0.65rem 0.85rem;
-  border-left: 3px solid var(--danger);
-  background: rgba(255, 107, 107, 0.1);
-  color: var(--danger);
-  font-size: 0.9rem;
+.container {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
+.page {
+  padding-block: 2rem 4rem;
+  min-height: calc(100vh - var(--nav-h));
+}
+.page__head {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
+/* Buttons (slanted right edge) */
 .btn {
-  padding: 0.85rem 2rem 0.85rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 2rem 0.75rem 1.5rem;
   background: var(--yellow);
-  color: #000;
+  color: var(--black);
   border: 0;
-  font: 800 1.15rem var(--font-display);
-  font-style: italic;
+  font: 400 1.15rem var(--font-head);
+  letter-spacing: 0.03em;
+  text-decoration: none;
   cursor: pointer;
-  /* slanted right edge, like a race number plate */
   clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
 }
 .btn:hover {
   background: var(--pink);
-  color: #fff;
+  color: var(--black);
 }
 .btn:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
+  background: var(--white);
+  color: var(--black);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 .btn--ghost {
   background: transparent;
-  color: var(--text);
-  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--white);
   clip-path: none;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 0.85rem 1.5rem;
+  padding: 0.75rem 1.25rem;
 }
 .btn--ghost:hover {
-  background: var(--surface);
-  color: var(--text);
+  background: var(--black-2);
+  border-color: var(--pink);
+  color: var(--white);
+}
+.btn--ghost:focus-visible {
+  outline: 2px solid var(--yellow);
+  background: var(--black-2);
+  color: var(--white);
+}
+.btn--sm {
+  min-height: 40px;
+  font-size: 1rem;
+  padding: 0.4rem 1.5rem 0.4rem 1.1rem;
 }
 .btn--block {
   width: 100%;
+}
+
+/* Forms */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.field label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.field input,
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  background: var(--black-2);
+  color: var(--white);
+  border: 1px solid rgba(252, 252, 252, 0.4);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 1rem; /* 16px stops iPhone zoom on focus */
+}
+.field input::placeholder {
+  color: rgba(252, 252, 252, 0.55);
+}
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--yellow);
+  outline-offset: 1px;
+}
+.field__hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.form-error,
+.form-ok {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+.form-error {
+  border: 1px solid var(--pink);
+  background: rgba(241, 38, 147, 0.14);
+}
+.form-ok {
+  border: 1px solid var(--yellow);
+  background: rgba(239, 233, 23, 0.12);
+}
+
+/* Chips (sizes, categories) */
+.chip {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: 600 0.95rem var(--font-body);
+  cursor: pointer;
+}
+.chip:hover {
+  border-color: var(--pink);
+}
+.chip[aria-pressed="true"] {
+  background: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
+}
+
+/* Shared product grid, summary box, empty state */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+@media (min-width: 700px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+@media (min-width: 1000px) {
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.summary {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  background: var(--black-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.summary__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.summary__total {
+  font: 400 1.6rem var(--font-head);
+  color: var(--yellow);
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+.empty p {
+  color: var(--muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
