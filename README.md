@@ -15,7 +15,6 @@
 
 ## Product Categories
 
-* **Riding Long Sleeves**: High-visibility and protective long-sleeve riding wear.
 * **Motorcycle Jerseys**: Lightweight, breathable riding jerseys designed for motorsport enthusiasts.
 * **Graphic T-Shirts**: Streetwear and lifestyle t-shirts featuring InaThai Apparel branding.
 * **Balaclavas**: Breathable, moisture-wicking full-face riding hoods and inner helmet liners.
