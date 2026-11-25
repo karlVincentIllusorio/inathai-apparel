@@ -1,6 +1,6 @@
 # InaThai Apparel
 
-**InaThai Apparel** is a web-based e-commerce directory and product catalog designed for custom motorcycle riding apparel and lifestyle merchandise based in Cebu, Philippines. Inspired by modern online marketplaces like Shopee, InaThai Apparel provides riders with an intuitive platform to browse, search, and filter apparel and accessories through organized category schemas.
+**InaThai Apparel** is a web app and online store for custom motorcycle riding apparel and lifestyle merchandise in Cebu, Philippines. Inspired by Shopee, it lets riders easily browse, search, and filter products.
 
 ---
 
