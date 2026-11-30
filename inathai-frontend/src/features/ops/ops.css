@@ -1,0 +1,663 @@
+/* ==========================================================================
+   Module 2 & 3 Operations Stylesheet
+   Time Slots, Appointments, Product Waitlist & Restock Batches
+   Cebu Motorsport Dark Theme — Pitch Black, Acid Yellow, Hot Magenta
+   ========================================================================== */
+
+/* Segmented Tabs */
+.ops-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-card);
+}
+
+.ops-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-input);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ops-tab:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.ops-tab--active {
+  background-color: var(--accent-yellow);
+  color: var(--text-on-yellow);
+  border-color: var(--accent-yellow);
+}
+
+.ops-tab--active:hover {
+  background-color: var(--accent-yellow-hover);
+  color: var(--text-on-yellow);
+}
+
+.ops-tab__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-chip);
+  background-color: var(--bg-inset);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ops-tab--active .ops-tab__count {
+  background-color: rgba(10, 10, 12, 0.2);
+  color: var(--text-on-yellow);
+}
+
+/* Compact Summary Strip */
+.ops-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.ops-stat-pill {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-card);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ops-stat-pill__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.ops-stat-pill__value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+/* Slot Cards Grid */
+.ops-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ops-slot-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.ops-slot-card--past {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.ops-slot-card--full::before {
+  background: var(--status-red);
+}
+
+.ops-slot-date {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ops-slot-time {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+/* Capacity Meter */
+.capacity-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.capacity-meter__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+
+.capacity-meter__track {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-line);
+  overflow: hidden;
+}
+
+.capacity-meter__fill {
+  height: 100%;
+  border-radius: 3px;
+  background-color: var(--accent-yellow);
+  transition: width var(--transition-base);
+}
+
+.capacity-meter__fill--good {
+  background-color: var(--status-green);
+}
+
+.capacity-meter__fill--warn {
+  background-color: var(--accent-magenta);
+}
+
+.capacity-meter__fill--full {
+  background-color: var(--status-red);
+}
+
+/* Checkbox Toggle Pill (>=44px tap target) */
+.ops-checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-inset);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.ops-checkbox-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.ops-checkbox-pill--checked {
+  border-color: var(--accent-yellow-border);
+  background-color: var(--accent-yellow-dim);
+  color: var(--accent-yellow);
+}
+
+.ops-checkbox-pill input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-yellow);
+  cursor: pointer;
+  margin: 0;
+}
+
+/* View Switcher (Cards / Table) */
+.ops-view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-input);
+  overflow: hidden;
+  background-color: var(--bg-inset);
+}
+
+.ops-view-toggle__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ops-view-toggle__btn--active {
+  background-color: var(--bg-elevated);
+  color: var(--accent-yellow);
+}
+
+/* Purpose Selector Cards (Appointment Booking) */
+.purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.purpose-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 76px;
+  width: 100%;
+  padding: 16px 18px;
+  text-align: left;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.purpose-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+.purpose-card__icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-inset);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.purpose-card__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.purpose-card__desc {
+  margin-top: 3px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.purpose-card--fitting.purpose-card--active {
+  border-color: var(--accent-magenta);
+  background-color: var(--accent-magenta-dim);
+}
+
+.purpose-card--fitting.purpose-card--active .purpose-card__icon {
+  background-color: var(--accent-magenta);
+  border-color: var(--accent-magenta);
+  color: var(--text-on-magenta);
+}
+
+.purpose-card--pickup.purpose-card--active {
+  border-color: var(--accent-yellow);
+  background-color: var(--accent-yellow-dim);
+}
+
+.purpose-card--pickup.purpose-card--active .purpose-card__icon {
+  background-color: var(--accent-yellow);
+  border-color: var(--accent-yellow);
+  color: var(--text-on-yellow);
+}
+
+/* Cutoff & No-Show Badges */
+.cutoff-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: var(--radius-chip);
+  background-color: var(--status-red-bg);
+  border: 1px solid var(--status-red-border);
+  color: #FCA5A5;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.noshow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-inset);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.noshow-badge--warn {
+  border-color: var(--accent-yellow-border);
+  background-color: var(--accent-yellow-dim);
+  color: var(--accent-yellow);
+}
+
+.noshow-badge--danger {
+  border-color: var(--status-red);
+  background-color: var(--status-red-bg);
+  color: #FCA5A5;
+}
+
+/* Live 24h Countdown Timer */
+.countdown-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--accent-magenta-border);
+  background-color: var(--accent-magenta-dim);
+  color: #FCE7F3;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.countdown-box--urgent {
+  border-color: var(--status-red);
+  background-color: var(--status-red-bg);
+  color: #FECACA;
+}
+
+.countdown-box--expired {
+  border-color: var(--status-red);
+  background-color: rgba(239, 68, 68, 0.24);
+  color: #FFFFFF;
+}
+
+/* Queue Position Angular Badge */
+.queue-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 3px;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--accent-yellow-border);
+  color: var(--accent-yellow);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transform: skewX(-10deg);
+}
+
+.queue-rank-badge > span {
+  display: inline-block;
+  transform: skewX(10deg);
+}
+
+.queue-rank-badge--notified {
+  background-color: var(--accent-magenta);
+  border-color: var(--accent-magenta);
+  color: var(--text-on-magenta);
+}
+
+/* Waitlist Cards & Drops Grid */
+.ops-drops-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ops-waitlist-card {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ops-waitlist-card--notified {
+  border-color: var(--accent-magenta);
+  background: linear-gradient(180deg, rgba(233, 30, 140, 0.1) 0%, var(--bg-surface) 100%);
+}
+
+.ops-waitlist-card--confirmed {
+  border-color: var(--status-green-border);
+}
+
+/* Reschedule Slot Picker inside Modal */
+.reschedule-slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.reschedule-slot-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 14px;
+  text-align: left;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-inset);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.reschedule-slot-option:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+.reschedule-slot-option--selected {
+  border-color: var(--accent-yellow);
+  background-color: var(--accent-yellow-dim);
+}
+
+.reschedule-slot-option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Action Row & Responsive Table / Mobile Card Switching */
+.ops-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ops-desktop-table {
+  display: block;
+}
+
+.ops-mobile-cards {
+  display: none;
+}
+
+.ops-mobile-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ops-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.ops-divider {
+  height: 1px;
+  background-color: var(--border-line);
+  border: none;
+  margin: 0;
+}
+
+/* Batch Counters Cell */
+.batch-metrics {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.batch-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-inset);
+}
+
+.batch-metric--magenta {
+  color: #F9A8D4;
+  border-color: var(--accent-magenta-border);
+}
+
+.batch-metric--green {
+  color: #86EFAC;
+  border-color: var(--status-green-border);
+}
+
+.batch-metric--red {
+  color: #FCA5A5;
+  border-color: var(--status-red-border);
+}
+
+/* Alert Dismiss Row */
+.ops-notice-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ops-notice-banner__content {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 auto;
+}
+
+.ops-notice-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-input);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ops-notice-close:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .ops-slot-grid,
+  .ops-drops-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .ops-slot-grid,
+  .ops-drops-grid,
+  .purpose-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ops-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ops-tab {
+    width: 100%;
+    padding: 0 10px;
+    font-size: 0.875rem;
+  }
+
+  .ops-desktop-table {
+    display: none;
+  }
+
+  .ops-mobile-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ops-view-toggle {
+    display: none;
+  }
+
+  .ops-action-row .btn {
+    min-height: 44px;
+    flex: 1 1 auto;
+  }
+}
