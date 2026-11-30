@@ -1,24 +1,114 @@
-# Logs
-logs
+# ==============================================================================
+# InaThai Apparel — Root .gitignore (Spring Boot Maven + React Vite Monorepo)
+# ==============================================================================
+
+# --- Operating System ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*~
+
+# --- IDEs & Editors ---
+.vscode/*
+!.vscode/extensions.json
+*.code-workspace
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+.metadata
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swo
+*.swp
+
+# --- Environment Variables, Secrets & Local Config Overrides ---
+.env
+.env.*
+!.env.example
+!.env.template
+*.local
+application-local.properties
+application-local.yml
+application-local.yaml
+application-secret.properties
+application-secret.yml
+application-secret.yaml
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# --- Backend: Java / Maven / Spring Boot (inathai-backend) ---
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+.mvn/wrapper/maven-wrapper.jar
+HELP.md
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+*.hprof
+.gradle/
+
+# --- Frontend: Node.js / React / Vite (inathai-frontend) ---
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.cache/
+.parcel-cache/
+.eslintcache
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# --- Logs & Temporary Files ---
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+*.pid
+*.seed
+*.pid.lock
+tmp/
+temp/
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+# --- Local Database Files ---
+*.db
+*.sqlite
+*.sqlite3
+*.mv.db
+*.trace.db
