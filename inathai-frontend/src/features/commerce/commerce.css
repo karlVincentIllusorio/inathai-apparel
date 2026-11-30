@@ -1,0 +1,752 @@
+/* ==========================================================================
+   InaThai Apparel — Module 1 (Commerce) Scoped Styles
+   Catalog, Inventory, Stock Movements, Checkout, Orders, Payments & Receipts
+   ========================================================================== */
+
+/* Segmented Tabs (Inventory: Products / Stock Movements, etc.) */
+.commerce-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-card);
+}
+
+.commerce-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-input);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.commerce-tab:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.commerce-tab--active {
+  background-color: var(--accent-yellow);
+  color: var(--text-on-yellow);
+  border-color: var(--accent-yellow);
+}
+
+.commerce-tab--active:hover {
+  background-color: var(--accent-yellow-hover);
+  color: var(--text-on-yellow);
+}
+
+.commerce-tab__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-chip);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+
+.commerce-tab--active .commerce-tab__count {
+  background-color: rgba(10, 10, 12, 0.16);
+  color: var(--text-on-yellow);
+}
+
+/* Filter Pill Row (Size tags & quick filter chips) */
+.size-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Catalog Grid & Product Cards
+   ========================================================================== */
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  overflow: hidden;
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 96px;
+  height: 4px;
+  background: var(--accent-yellow);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.product-card--oos::before {
+  background: var(--status-red);
+}
+
+.product-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+.product-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.product-card__title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.product-card__price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-line);
+}
+
+.product-card__price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-yellow);
+}
+
+.product-card__stock {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.product-card__cart-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: var(--radius-chip);
+  background-color: var(--accent-yellow-dim);
+  border: 1px solid var(--accent-yellow-border);
+  color: var(--accent-yellow);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quantity Stepper (>=44px tap targets) */
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-input);
+  background-color: var(--bg-inset);
+  overflow: hidden;
+}
+
+.qty-stepper__btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.qty-stepper__btn:hover:not(:disabled) {
+  background-color: var(--bg-elevated);
+  color: var(--accent-yellow);
+}
+
+.qty-stepper__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.qty-stepper__value {
+  min-width: 40px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  padding: 0 4px;
+}
+
+/* Waitlist Occupancy Meter (Catalog OOS cards) */
+.waitlist-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-inset);
+}
+
+.waitlist-meter__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+
+.waitlist-meter__track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.waitlist-meter__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-magenta) 0%, var(--accent-yellow) 100%);
+  transition: width var(--transition-base);
+}
+
+.waitlist-meter__fill--full {
+  background: var(--status-red);
+}
+
+.product-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-card__actions .btn {
+  flex: 1 1 auto;
+}
+
+/* ==========================================================================
+   Checkout & Fulfillment Selection
+   ========================================================================== */
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.checkout-summary-sticky {
+  position: sticky;
+  top: calc(var(--topbar-height) + 16px);
+}
+
+.cart-item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-line);
+}
+
+.cart-item-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cart-item-row:first-child {
+  padding-top: 0;
+}
+
+.cart-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 210px;
+  min-width: 0;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cart-item-subtotal {
+  min-width: 112px;
+  text-align: right;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.fulfillment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fulfillment-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-height: 92px;
+  padding: 14px 16px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-inset);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.fulfillment-option:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+.fulfillment-option--selected {
+  border-color: var(--accent-yellow);
+  background-color: var(--accent-yellow-dim);
+}
+
+.fulfillment-option__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.fulfillment-option--selected .fulfillment-option__title {
+  color: var(--accent-yellow);
+}
+
+.fulfillment-option__desc {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Payment Method Selector & Gateway Simulation Box
+   ========================================================================== */
+
+.payment-method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.payment-method-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 74px;
+  padding: 10px 12px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-inset);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.payment-method-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.payment-method-btn--selected {
+  border-color: var(--accent-yellow);
+  background-color: var(--accent-yellow-dim);
+  color: var(--accent-yellow);
+}
+
+.sim-gateway-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-input);
+  border: 1px dashed var(--border-strong);
+  background-color: var(--bg-inset);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sim-gateway-box__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Audit Lock Badge & Stock Preview
+   ========================================================================== */
+
+.audit-immutable-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-inset);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.audit-lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.stock-preview-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-inset);
+}
+
+.stock-preview-box--invalid {
+  border-color: var(--status-red);
+  background-color: var(--status-red-bg);
+}
+
+/* ==========================================================================
+   Detail Key-Value Grid (Order Detail & Receipt)
+   ========================================================================== */
+
+.detail-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-inset);
+}
+
+.detail-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.detail-kv__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.detail-kv__value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.table-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.btn-success {
+  background-color: var(--status-green-bg);
+  color: #86EFAC;
+  border-color: var(--status-green-border);
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: var(--status-green);
+  color: #0A0A0C;
+  border-color: var(--status-green);
+}
+
+/* ==========================================================================
+   Responsive Table-to-Card Switch (< 768px)
+   ========================================================================== */
+
+.commerce-desktop-table {
+  display: block;
+}
+
+.commerce-mobile-list {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.commerce-mobile-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.commerce-mobile-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.875rem;
+}
+
+.commerce-mobile-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-line);
+}
+
+.commerce-mobile-card__actions .btn {
+  flex: 1 1 auto;
+}
+
+/* ==========================================================================
+   Printable Receipt Sheet Layout
+   ========================================================================== */
+
+.receipt-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin-bottom: 16px;
+}
+
+.receipt-store-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.receipt-store-address {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  margin: 12px 0;
+}
+
+.receipt-table th,
+.receipt-table td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--border-line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.receipt-table thead th {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.receipt-table th.num,
+.receipt-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 8px 4px;
+  border-top: 2px solid var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.receipt-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Breakpoints
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-summary-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .commerce-desktop-table {
+    display: none;
+  }
+
+  .commerce-mobile-list {
+    display: flex;
+  }
+
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fulfillment-grid,
+  .detail-kv-grid,
+  .receipt-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-method-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .commerce-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .commerce-tab {
+    padding: 0 10px;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Ensure Receipt inside Modal never clips when window.print() is triggered */
+@media print {
+  .modal-backdrop {
+    position: static !important;
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .modal-dialog {
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+    animation: none !important;
+  }
+
+  .modal-header {
+    display: none !important;
+  }
+
+  .modal-body {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .receipt-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
