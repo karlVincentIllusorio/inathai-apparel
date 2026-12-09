@@ -125,7 +125,7 @@ export function ReceiptModal({ open, isOpen, onClose, paymentId, orderId, initia
       subtitle={
         receipt
           ? `Receipt ${receipt.receiptNumber} · Order ${receipt.orderNumber}`
-          : 'InaThai Apparel — Banilad, Cebu City'
+          : 'InaThai Apparel — Cebu City'
       }
       size="lg"
       footer={
@@ -173,7 +173,7 @@ export function ReceiptModal({ open, isOpen, onClose, paymentId, orderId, initia
             <div className="receipt-store-block">
               <Emblem size="md" subtitle="CEBU MOTORCYCLE APPAREL" />
               <p className="receipt-store-address">
-                Banilad, Cebu City, Philippines · Official Store &amp; Online Dispatch
+                Cebu City · Official Store &amp; Online Dispatch
               </p>
             </div>
 
@@ -223,7 +223,7 @@ export function ReceiptModal({ open, isOpen, onClose, paymentId, orderId, initia
               <span className="detail-kv__value">
                 {receipt.fulfillmentType === 'Rider'
                   ? 'Rider (Cebu Delivery)'
-                  : 'Collector (In-Store Pickup — Banilad)'}
+                  : 'Collector (In-Store Pickup — Cebu City)'}
               </span>
             </div>
             <div className="detail-kv">
@@ -299,7 +299,7 @@ export function ReceiptModal({ open, isOpen, onClose, paymentId, orderId, initia
               Status: <strong>{receipt.paymentStatus}</strong> · Verified by InaThai Apparel Commerce System.
             </span>
             <span>
-              Present this receipt (printed or digital) when claiming Collector pickup orders at Banilad, Cebu City.
+              Present this receipt (printed or digital) when claiming Collector pickup orders at Cebu City.
             </span>
           </footer>
         </article>

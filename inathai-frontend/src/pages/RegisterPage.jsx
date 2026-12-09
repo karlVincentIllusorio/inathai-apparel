@@ -112,7 +112,7 @@ export function RegisterPage() {
                 Create Rider Account
               </h1>
               <p className="page-subtitle" style={{ marginTop: 4 }}>
-                Order Cebu moto jerseys, schedule Banilad shop fittings, and join limited-drop waitlists.
+                Order Cebu moto jerseys, schedule Cebu City shop fittings, and join limited-drop waitlists.
               </p>
             </div>
           </div>

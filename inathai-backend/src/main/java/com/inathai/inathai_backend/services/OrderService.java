@@ -371,7 +371,7 @@ public class OrderService {
 			throw BusinessRuleException.conflict(
 					"ORDER_ALREADY_PAID",
 					"Order " + order.getOrderNumber() + " has a verified Paid payment and can no longer be edited.",
-					"Contact InaThai Apparel Banilad store staff for post-payment adjustments.");
+					"Contact InaThai Apparel Cebu City store staff for post-payment adjustments.");
 		}
 
 		FulfillmentType fulfillmentType = parseFulfillmentTypeRequired(request.fulfillmentType());
@@ -640,7 +640,7 @@ public class OrderService {
 			throw BusinessRuleException.badRequest(
 					"FULFILLMENT_TYPE_REQUIRED",
 					"Fulfillment type is required.",
-					"Choose either 'Collector' (Banilad in-store pickup) or 'Rider' (Cebu delivery).");
+					"Choose either 'Collector' (Cebu City in-store pickup) or 'Rider' (Cebu delivery).");
 		}
 		try {
 			return FulfillmentType.fromValue(value);

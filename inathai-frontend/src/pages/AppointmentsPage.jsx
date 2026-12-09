@@ -347,7 +347,7 @@ function CustomerAppointmentsView() {
         `${purpose} appointment booked for ${formatManilaDate(slot.slotDate)} (${formatTimeRange(
           slot.startTime,
           slot.endTime
-        )}) at InaThai Banilad.`
+        )}) at InaThai Cebu City.`
       )
       reloadAvailableSlots()
       reloadMyAppointments()
@@ -435,10 +435,10 @@ function CustomerAppointmentsView() {
     <div className="stack-lg">
       <header className="page-header">
         <div className="page-title-group">
-          <span className="page-kicker">Banilad Store Visits</span>
+          <span className="page-kicker">Cebu City Store Visits</span>
           <h1 className="page-title">In-Store Appointments</h1>
           <p className="page-subtitle">
-            Reserve a fitting session or pickup window at InaThai Apparel Banilad, Cebu.
+            Reserve a fitting session or pickup window at InaThai Apparel, Cebu City.
           </p>
         </div>
 
@@ -474,7 +474,7 @@ function CustomerAppointmentsView() {
               bookings are blocked by store policy.
             </p>
             <p className="denied-banner__guidance">
-              Please contact InaThai Apparel Banilad Store Management to review your standing. You
+              Please contact InaThai Apparel Cebu City Store Management to review your standing. You
               may still view your existing appointments below (attempting to book will return a
               server DENIED response).
             </p>
@@ -578,7 +578,7 @@ function CustomerAppointmentsView() {
                 <div>
                   <div className="purpose-card__title">In-Store Fitting</div>
                   <p className="purpose-card__desc">
-                    Try on motorcycle jerseys, riding pants, or jackets for sizing at Banilad.
+                    Try on motorcycle jerseys, riding pants, or jackets for sizing in Cebu City.
                   </p>
                 </div>
               </button>
@@ -674,7 +674,7 @@ function CustomerAppointmentsView() {
             </div>
 
             {slotsLoading && slotsData.content.length === 0 ? (
-              <LoadingState label="Loading upcoming Banilad store time slots..." />
+              <LoadingState label="Loading upcoming Cebu City store time slots..." />
             ) : slotsError ? (
               <ErrorState
                 error={slotsError}
@@ -1429,7 +1429,7 @@ function ManagerAppointmentsView() {
           <span className="page-kicker">Module 2 · Store Visit Queue</span>
           <h1 className="page-title">Customer Appointments</h1>
           <p className="page-subtitle">
-            Search all Banilad fitting and pickup bookings, update attendance status, and monitor
+            Search all Cebu City fitting and pickup bookings, update attendance status, and monitor
             No-Show standing.
           </p>
         </div>

@@ -313,7 +313,7 @@ export function OrdersPage() {
     try {
       await ordersApi.cancel(selectedOrder.orderId)
       setCancelConfirmOpen(false)
-      const msg = `Order ${selectedOrder.orderNumber} cancelled. Reserved inventory has been automatically restored to Banilad stock.`
+      const msg = `Order ${selectedOrder.orderNumber} cancelled. Reserved inventory has been automatically restored to Cebu City stock.`
       setDetailNotice(msg)
       setPageNotice(msg)
       await Promise.all([refreshOrderDetail(selectedOrder.orderId), loadOrders()])
@@ -429,7 +429,7 @@ export function OrdersPage() {
       <header className="page-header">
         <div className="page-title-group">
           <span className="page-kicker">
-            {isManager ? 'Store Manager · Banilad' : 'Customer Orders'}
+            {isManager ? 'Store Manager · Cebu City' : 'Customer Orders'}
           </span>
           <h1 className="page-title">{isManager ? 'All Store Orders' : 'My Orders'}</h1>
           <p className="page-subtitle">
@@ -960,7 +960,7 @@ export function OrdersPage() {
                         <MapPin size={16} aria-hidden="true" />
                         <span>Collector</span>
                       </span>
-                      <span className="fulfillment-option__desc">In-Store Pickup (Banilad)</span>
+                      <span className="fulfillment-option__desc">In-Store Pickup (Cebu City)</span>
                     </button>
 
                     <button
@@ -1076,7 +1076,7 @@ export function OrdersPage() {
                   <span className="detail-kv__value">
                     {selectedOrder.fulfillmentType === 'Rider'
                       ? 'Rider (Cebu Delivery)'
-                      : 'Collector (In-Store Pickup — Banilad)'}
+                      : 'Collector (In-Store Pickup — Cebu City)'}
                   </span>
                 </div>
                 <div className="detail-kv">
@@ -1337,7 +1337,7 @@ export function OrdersPage() {
             </div>
           ) : (
             <p className="field-hint">
-              Cash payments are logged as <strong>Pending</strong> until verified by Banilad Store Management.
+              Cash payments are logged as <strong>Pending</strong> until verified by Cebu City Store Management.
             </p>
           )}
         </form>

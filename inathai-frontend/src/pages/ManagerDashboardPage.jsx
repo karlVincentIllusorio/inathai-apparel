@@ -138,7 +138,7 @@ export function ManagerDashboardPage() {
     <div className="stack-lg">
       <header className="page-header">
         <div className="page-title-group">
-          <span className="page-kicker">Banilad Store Command Center</span>
+          <span className="page-kicker">Cebu City Store Command Center</span>
           <h1 className="page-title">Operations Dashboard</h1>
           <p className="page-subtitle">
             Live snapshot of InaThai Apparel inventory, order revenue, payments, appointments, and waitlist drops.

@@ -484,7 +484,7 @@ export function InventoryPage() {
     <div className="stack-lg">
       <header className="page-header">
         <div className="page-title-group">
-          <span className="page-kicker">Store Manager · Banilad</span>
+          <span className="page-kicker">Store Manager · Cebu City</span>
           <h1 className="page-title">Inventory &amp; Stock Ledger</h1>
           <p className="page-subtitle">
             Manage InaThai Apparel SKUs, pricing, active status, and immutable stock movement audit logs.
@@ -1120,7 +1120,7 @@ export function InventoryPage() {
         subtitle={
           editingProduct
             ? `Updating SKU #${editingProduct.productId} (${editingProduct.name})`
-            : 'Create a new InaThai Apparel product SKU for Banilad inventory.'
+            : 'Create a new InaThai Apparel product SKU for Cebu City inventory.'
         }
         size="md"
         footer={
@@ -1519,7 +1519,7 @@ export function InventoryPage() {
               id="rec-mv-remarks"
               rows={2}
               className="form-textarea"
-              placeholder="e.g. Banilad supplier shipment #42 or physical cycle count reconciliation"
+              placeholder="e.g. Cebu City supplier shipment #42 or physical cycle count reconciliation"
               value={movementForm.remarks}
               onChange={(e) =>
                 setMovementForm((prev) => ({ ...prev, remarks: e.target.value }))

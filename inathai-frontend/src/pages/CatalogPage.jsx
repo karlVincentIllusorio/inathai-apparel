@@ -193,7 +193,7 @@ export function CatalogPage() {
           <span className="page-kicker">Cebu Motorcycle Apparel</span>
           <h1 className="page-title">Gear Catalog</h1>
           <p className="page-subtitle">
-            Browse live Banilad store stock for jerseys, riding shirts, and limited InaThai drops.
+            Browse live Cebu City store stock for jerseys, riding shirts, and limited InaThai drops.
           </p>
         </div>
 

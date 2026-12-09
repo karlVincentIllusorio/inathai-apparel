@@ -226,7 +226,7 @@ export function CheckoutPage() {
                 <span className="detail-kv__value">
                   {placedOrder.fulfillmentType === 'Rider'
                     ? `Rider Delivery — ${placedOrder.deliveryAddress}`
-                    : 'Collector — In-Store Pickup (Banilad, Cebu City)'}
+                    : 'Collector — In-Store Pickup (Cebu City)'}
                 </span>
               </div>
             </div>
@@ -326,7 +326,7 @@ export function CheckoutPage() {
                       Payment recorded as Pending ({paymentResult.paymentMethod}).
                     </span>
                     <span className="text-sm">
-                      Banilad Store Management will verify your payment and issue your official receipt.
+                      Cebu City Store Management will verify your payment and issue your official receipt.
                     </span>
                   </div>
                 </div>
@@ -415,7 +415,7 @@ export function CheckoutPage() {
                   </div>
                 ) : (
                   <p className="field-hint">
-                    Cash payments are recorded as <strong>Pending</strong> until confirmed at the Banilad store counter or upon rider handover.
+                    Cash payments are recorded as <strong>Pending</strong> until confirmed at the Cebu City store counter or upon rider handover.
                   </p>
                 )}
 
@@ -587,7 +587,7 @@ export function CheckoutPage() {
                       <span>Collector</span>
                     </span>
                     <span className="fulfillment-option__desc">
-                      In-Store Pickup — InaThai Apparel Banilad, Cebu City. No delivery address needed.
+                      In-Store Pickup — InaThai Apparel, Cebu City. No delivery address needed.
                     </span>
                   </button>
 
@@ -634,7 +634,7 @@ export function CheckoutPage() {
                   </span>
                 ) : (
                   <span className="field-hint">
-                    Used by our Banilad store crew or Cebu rider for dispatch coordination.
+                    Used by our Cebu City store crew or Cebu rider for dispatch coordination.
                   </span>
                 )}
               </div>

@@ -101,7 +101,7 @@ public class DataSeeder implements ApplicationRunner {
 
 		// 1. Seed Users (1 StoreManager + 7 Customers)
 		User josh = createUser("Josh Soco", "josh.soco@inathai.ph", "09171234501",
-				"Banilad, Cebu City", UserRole.StoreManager, passwordHash, now.minusDays(90));
+				"Cebu City", UserRole.StoreManager, passwordHash, now.minusDays(90));
 		User marco = createUser("Marco Reyes", "marco.reyes@gmail.com", "09175550101",
 				"IT Park, Apas, Cebu City", UserRole.Customer, passwordHash, now.minusDays(45));
 		User carlo = createUser("Carlo Mendoza", "carlo.mendoza@gmail.com", "09175550102",
@@ -160,11 +160,11 @@ public class DataSeeder implements ApplicationRunner {
 		createMovement(carbonGloves, MovementType.STOCK_IN, 16, now.minusDays(11),
 				"Carbon knuckle riding gloves delivery", josh);
 		createMovement(balaclava, MovementType.STOCK_IN, 25, now.minusDays(10),
-				"Bulk balaclava delivery to Banilad shop", josh);
+				"Bulk balaclava delivery to Cebu City shop", josh);
 		createMovement(stealthHoodie, MovementType.STOCK_IN, 5, now.minusDays(9),
 				"Limited Stealth Armor Hoodie allocation", josh);
 		createMovement(stealthHoodie, MovementType.ADJUSTMENT, -1, now.minusDays(6),
-				"Display mannequin unit reserved for Banilad showroom", josh);
+				"Display mannequin unit reserved for Cebu City showroom", josh);
 		createMovement(proCarbonHoodie, MovementType.STOCK_IN, 6, now.minusDays(20),
 				"Initial Pro Carbon Full-Zip Hoodie drop", josh);
 		createMovement(proCarbonHoodie, MovementType.SALE, -6, now.minusDays(8),
@@ -176,7 +176,7 @@ public class DataSeeder implements ApplicationRunner {
 		createMovement(snapbackCap, MovementType.STOCK_IN, 12, now.minusDays(15),
 				"Initial Pit Crew Snapback Cap delivery", josh);
 		createMovement(snapbackCap, MovementType.SALE, -12, now.minusDays(5),
-				"Sold out at Banilad showroom", josh);
+				"Sold out at Cebu City showroom", josh);
 
 		// 4. Seed 6 Orders + Order Items + Payments + Payment Receipts + Sale/Return Movements
 		// Order 1: Marco — Placed, Paid via GCash w/ receipt

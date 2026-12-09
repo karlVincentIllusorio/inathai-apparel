@@ -167,7 +167,7 @@ export function ProfilePage() {
             </p>
             <p className="denied-banner__guidance">
               New store fitting and pickup appointment bookings are currently blocked. Contact InaThai
-              Apparel Banilad Store Management to review your standing.
+              Apparel Cebu City Store Management to review your standing.
             </p>
           </div>
         </div>
@@ -248,7 +248,7 @@ export function ProfilePage() {
                 {isBookingRestricted
                   ? `You have reached the ${maxNoShows} No-Show threshold. Appointment scheduling is denied until cleared by the store manager.`
                   : noShowCount === maxNoShows - 1
-                    ? 'Warning: 1 more No-Show will restrict your account from booking future Banilad store appointments.'
+                    ? 'Warning: 1 more No-Show will restrict your account from booking future Cebu City store appointments.'
                     : 'Keep appointments or cancel at least 2 hours before your slot to stay in good standing.'}
               </p>
 

@@ -404,7 +404,7 @@ export function TimeSlotsPage() {
           <span className="page-kicker">Module 2 · Store Schedule</span>
           <h1 className="page-title">Store Time Slots</h1>
           <p className="page-subtitle">
-            Manage Banilad in-store fitting and pickup windows, seat capacities, and slot availability.
+            Manage Cebu City in-store fitting and pickup windows, seat capacities, and slot availability.
           </p>
         </div>
 
@@ -550,7 +550,7 @@ export function TimeSlotsPage() {
 
       {/* Main Content */}
       {loading && pageData.content.length === 0 ? (
-        <LoadingState label="Loading Banilad store time slots..." />
+        <LoadingState label="Loading Cebu City store time slots..." />
       ) : loadError ? (
         <ErrorState
           error={loadError}
@@ -564,7 +564,7 @@ export function TimeSlotsPage() {
           description={
             hasActiveFilters
               ? 'No time slots match your current date or availability filter.'
-              : 'Create your first fitting and pickup window for the Banilad store.'
+              : 'Create your first fitting and pickup window for the Cebu City store.'
           }
           action={
             hasActiveFilters ? (
@@ -724,7 +724,7 @@ export function TimeSlotsPage() {
         open={createOpen}
         onClose={() => !createSaving && setCreateOpen(false)}
         title="Create Store Time Slot"
-        subtitle="Add a new Banilad fitting and pickup appointment window (Asia/Manila time)."
+        subtitle="Add a new Cebu City fitting and pickup appointment window (Asia/Manila time)."
         size="md"
         footer={
           <>

@@ -161,7 +161,7 @@ public class AppointmentService {
 					"BOOKING_RESTRICTED_NO_SHOW",
 					"Your account has " + noShowCount + " recorded No-Show(s) (maximum allowed is "
 							+ maxNoShows + ") and is restricted from booking new appointments.",
-					"Please contact InaThai Apparel Banilad Store Management to review your booking standing.");
+					"Please contact InaThai Apparel Cebu City Store Management to review your booking standing.");
 		}
 
 		StoreTimeSlot slot = storeTimeSlotRepository.findByIdForUpdate(request.slotId())
@@ -224,7 +224,7 @@ public class AppointmentService {
 					"CUTOFF_WINDOW_PASSED",
 					"Appointments cannot be rescheduled within " + cutoffHours
 							+ " hours of the scheduled start time.",
-					"Please contact InaThai Apparel Banilad Store Management for last-minute schedule changes.");
+					"Please contact InaThai Apparel Cebu City Store Management for last-minute schedule changes.");
 		}
 
 		if (request.newSlotId().equals(currentSlot.getSlotId())) {

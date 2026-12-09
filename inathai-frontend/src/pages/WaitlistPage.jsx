@@ -122,7 +122,16 @@ function normalizePage(data, mapper, fallbackPage) {
   }
 }
 
-function LiveClaimCountdown({ expiresAt, nowMs }) {
+function LiveClaimCountdown({ expiresAt }) {
+  const [nowMs, setNowMs] = useState(() => Date.now())
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setNowMs(Date.now())
+    }, 1000)
+    return () => window.clearInterval(id)
+  }, [])
+
   const cd = formatCountdown(expiresAt, nowMs)
   const isUrgent = !cd.expired && cd.remainingMs < TWO_HOURS_MS
   const fullLabel = cd.expired
@@ -146,27 +155,15 @@ function LiveClaimCountdown({ expiresAt, nowMs }) {
 
 export function WaitlistPage() {
   const { isManager } = useAuth()
-  const [nowMs, setNowMs] = useState(() => Date.now())
 
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setNowMs(Date.now())
-    }, 1000)
-    return () => window.clearInterval(id)
-  }, [])
-
-  return isManager ? (
-    <ManagerWaitlistView nowMs={nowMs} />
-  ) : (
-    <CustomerWaitlistView nowMs={nowMs} />
-  )
+  return isManager ? <ManagerWaitlistView /> : <CustomerWaitlistView />
 }
 
 /* ==========================================================================
    CUSTOMER VIEW — My Waitlist Entries + Live Countdown + Join Out-of-Stock
    ========================================================================== */
 
-function CustomerWaitlistView({ nowMs }) {
+function CustomerWaitlistView() {
   const [activeTab, setActiveTab] = useState('mine') // 'mine' | 'join'
 
   // My Waitlist filters
@@ -639,7 +636,7 @@ function CustomerWaitlistView({ nowMs }) {
                               {formatManilaDateTime(entry.claimExpiresAt)}
                             </div>
                           </div>
-                          <LiveClaimCountdown expiresAt={entry.claimExpiresAt} nowMs={nowMs} />
+                          <LiveClaimCountdown expiresAt={entry.claimExpiresAt} />
                         </div>
                       ) : entry.notifiedAt ? (
                         <div className="text-xs text-muted tabular">
@@ -922,7 +919,7 @@ function CustomerWaitlistView({ nowMs }) {
    STORE MANAGER VIEW — Waitlist Queue + Restock Batches + Expiration Check
    ========================================================================== */
 
-function ManagerWaitlistView({ nowMs }) {
+function ManagerWaitlistView() {
   const [activeTab, setActiveTab] = useState('queue') // 'queue' | 'batches'
 
   // Products list for dropdowns & trigger batch modal
@@ -1478,7 +1475,7 @@ function ManagerWaitlistView({ nowMs }) {
                         </td>
                         <td>
                           {entry.status === 'Notified' && entry.claimExpiresAt ? (
-                            <LiveClaimCountdown expiresAt={entry.claimExpiresAt} nowMs={nowMs} />
+                            <LiveClaimCountdown expiresAt={entry.claimExpiresAt} />
                           ) : entry.notifiedAt ? (
                             <span className="text-xs text-muted tabular">
                               Notified {formatManilaDateTime(entry.notifiedAt)}
@@ -1533,7 +1530,7 @@ function ManagerWaitlistView({ nowMs }) {
 
                     {entry.status === 'Notified' && entry.claimExpiresAt ? (
                       <div>
-                        <LiveClaimCountdown expiresAt={entry.claimExpiresAt} nowMs={nowMs} />
+                        <LiveClaimCountdown expiresAt={entry.claimExpiresAt} />
                       </div>
                     ) : null}
 

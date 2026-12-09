@@ -15,6 +15,11 @@ export function Modal({
   const visible = Boolean(open ?? isOpen)
   const titleId = useId()
   const dialogRef = useRef(null)
+  const onCloseRef = useRef(onClose)
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!visible) return undefined
@@ -23,14 +28,14 @@ export function Modal({
     document.body.style.overflow = 'hidden'
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape' && onClose) {
+      if (event.key === 'Escape' && onCloseRef.current) {
         event.stopPropagation()
-        onClose()
+        onCloseRef.current()
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
-    if (dialogRef.current) {
+    if (dialogRef.current && !dialogRef.current.contains(document.activeElement)) {
       dialogRef.current.focus()
     }
 
@@ -38,7 +43,7 @@ export function Modal({
       document.body.style.overflow = prevOverflow
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [visible, onClose])
+  }, [visible])
 
   if (!visible) return null
 

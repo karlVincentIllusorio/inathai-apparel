@@ -178,7 +178,7 @@ public class PaymentService {
 			throw BusinessRuleException.conflict(
 					"PAYMENT_PENDING_EXISTS",
 					"A pending payment is already awaiting verification for order " + order.getOrderNumber() + ".",
-					"Wait for Banilad Store Management to verify the pending payment, or cancel this unpaid order.");
+					"Wait for Cebu City Store Management to verify the pending payment, or cancel this unpaid order.");
 		}
 
 		String canonicalMethod = validateAndCanonicalizePaymentMethod(request.paymentMethod());

@@ -165,7 +165,7 @@ export function PaymentsPage() {
       <header className="page-header">
         <div className="page-title-group">
           <span className="page-kicker">
-            {isManager ? 'Store Manager · Banilad' : 'Payment History'}
+            {isManager ? 'Store Manager · Cebu City' : 'Payment History'}
           </span>
           <h1 className="page-title">Payments &amp; Receipts</h1>
           <p className="page-subtitle">

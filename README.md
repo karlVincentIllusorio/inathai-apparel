@@ -1,6 +1,6 @@
 # InaThai Apparel — Cebu Motorcycle Gear & Store Operations Platform
 
-A full-stack web application built for **InaThai Apparel** (Banilad, Cebu City, Philippines) to run its motorcycle riding apparel e-commerce storefront, real-time inventory ledger, Banilad in-store fitting/pickup appointment scheduler, and out-of-stock limited-drop waitlist with automated 24-hour claim expiration.
+A full-stack web application built for **InaThai Apparel** (Cebu City) to run its motorcycle riding apparel e-commerce storefront, real-time inventory ledger, Cebu City in-store fitting/pickup appointment scheduler, and out-of-stock limited-drop waitlist with automated 24-hour claim expiration.
 
 Every business constraint is strictly enforced on the server (Spring Boot + transactional pessimistic locking) and surfaced in the UI through consistent **Stamp-Red `DENIED` banners** containing an error code, rule violation explanation, and actionable guidance.
 
@@ -18,7 +18,7 @@ Every business constraint is strictly enforced on the server (Spring Boot + tran
    - **Orders & Fulfillment**: `Collector` (in-store pickup) and `Rider` (Cebu delivery requiring a delivery address) checkout with atomic stock deduction and `Sale` movement logging; unpaid order edit and cancel (atomically restoring stock via `Adjustment` movements and cancelling pending payments).
    - **Payments & Printable Receipts**: Support for `GCash`, `Bank Transfer`, and `Cash` (initially `Pending` until verified by the Store Manager), retry flow on `Failed` attempts, automatic unique `RCP-YYYY-XXXX` receipt generation upon `Paid` confirmation, and high-contrast black-on-white `window.print()` receipts (`.printable-receipt`).
 3. **Module 2 — In-Store Fitting & Pickup Appointments + Store Time Slots**
-   - Store Manager configures future Banilad store time windows (`slotDate`, `startTime`, `endTime`, `maxCapacity`, open/closed toggle) with capacity protection against existing bookings.
+   - Store Manager configures future Cebu City store time windows (`slotDate`, `startTime`, `endTime`, `maxCapacity`, open/closed toggle) with capacity protection against existing bookings.
    - Customers book `Fitting` or `Pickup` slots, reschedule, or cancel—governed by capacity locks, a **2-hour Asia/Manila cutoff**, and the **3 No-Show booking restriction** policy.
    - Store Managers mark visits as `Completed` or `No-Show` (automatically restricting customers on their 3rd No-Show).
 4. **Module 3 — Out-of-Stock Waitlist, FIFO Queue, Restock Batches & 24-Hour Expiration**
