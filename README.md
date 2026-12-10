@@ -38,6 +38,7 @@ Every business constraint is strictly enforced on the server (Spring Boot + tran
 
 ```text
 inathai-apparel/
+├── .env.example                             # Root environment template (copy to .env)
 ├── README.md
 ├── inathai-backend/                         # Spring Boot 4.2.0 REST API (port 8080)
 │   ├── pom.xml
@@ -123,16 +124,31 @@ Once the backend boots against an empty `users` table (with `APP_SEED_ENABLED=tr
 
 ### 4.2 Environment Variables
 
-All defaults live in [`inathai-backend/src/main/resources/application.properties`](inathai-backend/src/main/resources/application.properties) and can be overridden via environment variables:
+Copy the root template [`.env.example`](.env.example) to `.env` before starting the backend or frontend, then fill in your local database password or any overrides:
+
+```powershell
+# PowerShell (repo root)
+Copy-Item .env.example .env
+```
+
+```bash
+# Bash / macOS (repo root)
+cp .env.example .env
+```
+
+`.env` is gitignored (`.gitignore` ignores `.env` while keeping `.env.example` tracked). Both `inathai-backend` (via `spring.config.import` in [`application.properties`](inathai-backend/src/main/resources/application.properties)) and `inathai-frontend` (via `envDir` in [`vite.config.js`](inathai-frontend/vite.config.js)) load the root `.env` automatically, and real OS/shell environment variables take precedence over values in `.env`. Keep values unquoted with no inline `#` comments so Spring Boot and Vite parse them identically.
+
+All backend defaults live in [`inathai-backend/src/main/resources/application.properties`](inathai-backend/src/main/resources/application.properties) and can be overridden via `.env` or environment variables:
 
 | Variable | Default Value | Purpose |
 | :--- | :--- | :--- |
-| `PORT` | `8080` | Backend HTTP port |
+| `PORT` | `8080` | Backend HTTP port (also used as fallback port for Vite dev proxy if `VITE_API_PROXY_TARGET` is blank) |
 | `DB_URL` | `jdbc:mysql://localhost:3306/inathai_apparel?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Manila` | MySQL 8.0 JDBC URL (`createDatabaseIfNotExist=true` auto-creates & selects the target DB) |
 | `DB_USERNAME` | `root` | MySQL username |
 | `DB_PASSWORD` | *(empty)* | MySQL password |
 | `SQL_INIT_MODE` | `always` | Spring SQL init mode — runs `classpath:schema-mysql.sql` with exact MySQL `ENUM`s on startup |
 | `JPA_DDL_AUTO` | `none` | Hibernate DDL strategy (defaults to `none` since `schema-mysql.sql` owns table creation) |
+| `JPA_SHOW_SQL` | `false` | Log Hibernate SQL statements (`true`/`false`) |
 | `JWT_SECRET` | *(blank — ephemeral key generated at startup)* | Optional Base64/UTF-8 secret (>=32 bytes) for HS256 JWT signing across restarts |
 | `JWT_EXPIRATION_MS` | `86400000` | JWT lifetime in ms (default 24 hours) |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Allowed frontend origins |
@@ -142,6 +158,16 @@ All defaults live in [`inathai-backend/src/main/resources/application.properties
 | `APP_APPOINTMENT_MAX_NO_SHOWS` | `3` | No-Show count that restricts future bookings |
 | `APP_WAITLIST_MAX_CAPACITY` | `5` | Maximum active (`Waiting`/`Notified`) riders per product queue |
 | `APP_WAITLIST_CLAIM_WINDOW_HOURS` | `24` | Hours a `Notified` rider has to confirm a restock reservation |
+| `APP_WAITLIST_EXPIRATION_CHECK_MS` | `60000` | Interval in ms for the automated 24h waitlist expiration sweep |
+| `APP_WAITLIST_EXPIRATION_INITIAL_DELAY_MS` | `30000` | Initial startup delay in ms before the first waitlist expiration sweep |
+
+**Frontend (`inathai-frontend`, Vite `VITE_*` prefix only):**
+
+| Variable | Default Value | Purpose |
+| :--- | :--- | :--- |
+| `VITE_DEV_PORT` | `5173` | Vite local dev server port |
+| `VITE_API_PROXY_TARGET` | `http://localhost:8080` | Target backend URL for Vite `/api` dev proxy (falls back to `http://localhost:${PORT}` when blank) |
+| `VITE_API_BASE_URL` | `/api` | Base URL/path used by `fetch()` calls in [`src/api/client.js`](inathai-frontend/src/api/client.js) |
 
 **Timezone:** The entire stack operates in **`Asia/Manila` (UTC+08:00)**—enforced at JVM startup (`TimeZone.setDefault`), `ManilaTime`, MySQL JDBC `serverTimezone`, Hibernate `jdbc.time_zone`, Jackson `time-zone`, and frontend date/countdown formatters.
 
@@ -151,15 +177,14 @@ All defaults live in [`inathai-backend/src/main/resources/application.properties
 
 ### 5.1 Start the Spring Boot Backend (Port 8080)
 
+Configure your local MySQL credentials (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`) and optional `JWT_SECRET` once in the root `.env` file (copied from [`.env.example`](.env.example)), then start the API:
+
 ```powershell
 cd inathai-backend
 
-# Optional: set MySQL credentials if your local root account uses a password
-$env:DB_USERNAME = "root"
-$env:DB_PASSWORD = "your_mysql_password"
-
-# Optional: set a persistent JWT signing secret (at least 32 characters)
-$env:JWT_SECRET = "inathai-apparel-local-dev-secret-key-32bytes!"
+# Optional per-session overrides (take precedence over root .env)
+# $env:DB_PASSWORD = "your_mysql_password"
+# $env:JWT_SECRET = "inathai-apparel-local-dev-secret-key-32bytes!"
 
 .\mvnw.cmd spring-boot:run
 ```
@@ -176,7 +201,7 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-Open **`http://localhost:5173`** in your browser. Vite proxies all `/api/*` requests directly to `http://localhost:8080` (configured in [`inathai-frontend/vite.config.js`](inathai-frontend/vite.config.js)).
+Open **`http://localhost:5173`** in your browser. Vite reads `VITE_DEV_PORT`, `VITE_API_PROXY_TARGET` (or `PORT`), and `VITE_API_BASE_URL` from the root `.env` and proxies `/api/*` requests directly to the backend (configured in [`inathai-frontend/vite.config.js`](inathai-frontend/vite.config.js)).
 
 ---
 

@@ -1,6 +1,6 @@
 export const TOKEN_STORAGE_KEY = 'inathai_token'
 export const USER_STORAGE_KEY = 'inathai_user'
-const API_BASE = '/api'
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '') || '/api'
 
 export class ApiError extends Error {
   constructor({
@@ -97,7 +97,7 @@ export async function apiRequest(path, { method = 'GET', body, query, headers = 
       error: 'NETWORK_ERROR',
       code: 'SERVER_UNREACHABLE',
       message: 'Unable to reach the InaThai Apparel server.',
-      guidance: 'Check that the backend API is running on port 8080 and try again.',
+      guidance: 'Check that the backend API server is running and reachable, then try again.',
     })
   }
 
